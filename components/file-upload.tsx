@@ -221,7 +221,13 @@ export function FileUpload({ onFilesAccepted }: FileUploadProps) {
     return Math.max(0, 100 - (totalDiff * 50));
   };
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      'image/*': ['.png', '.jpg', '.jpeg', '.heic', '.heif', '.webp', '.bmp', '.tiff'],
+      'application/pdf': ['.pdf'],
+    },
+  });
 
   const removeFile = (fileToRemove: File) => {
     const updatedFiles = files.filter(file => file !== fileToRemove);
@@ -281,7 +287,7 @@ export function FileUpload({ onFilesAccepted }: FileUploadProps) {
                   Drop receipts or <span className="text-blue-600 dark:text-blue-400">click to browse</span>
                 </p>
                 <p className="text-sm text-slate-400 dark:text-slate-500">
-                  PNG, JPG, JPEG supported
+                  PNG, JPG, HEIC, PDF & more
                 </p>
               </div>
             )}
